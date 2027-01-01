@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import LatestLogs from '../components/LatestLogs.astro';
 
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -24,8 +23,6 @@ const allTags = Array.from(tagSet);
       「これ、できるかな？」を実際にやってみる記録です。
     </p>
   </section>
-
-  <LatestLogs />
 
   {featuredPost && (
     <section class="featured">

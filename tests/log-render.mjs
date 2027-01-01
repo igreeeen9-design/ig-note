@@ -23,18 +23,18 @@ try {
   build();
   const home = await readFile('dist/index.html','utf8');
   const log = await readFile('dist/log/index.html','utf8');
-  const latest = home.match(/<ul class="latest-logs"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  assert.equal((latest.match(/<li\b/g)||[]).length,3);
-  assert.ok(latest.indexOf('RENDER_d')<latest.indexOf('RENDER_c'));
-  assert.ok(latest.indexOf('RENDER_c')<latest.indexOf('RENDER_b'));
-  assert.ok(!latest.includes('RENDER_a'));
+  assert.doesNotMatch(home, /latest-logs|latest-log-heading|RENDER_/);
+  assert.match(home, /class="intro"[\s\S]*?<\/section>\s*<section class="featured"/);
+  assert.ok(log.indexOf('RENDER_d') < log.indexOf('RENDER_c'));
+  assert.ok(log.indexOf('RENDER_c') < log.indexOf('RENDER_b'));
+  assert.ok(log.indexOf('RENDER_b') < log.indexOf('RENDER_a'));
   for (const html of [home,log]) { assert.ok(!html.includes('RENDER_hidden')); assert.ok(!html.includes('<script>danger()')); }
   assert.ok(log.includes('&lt;script&gt;danger()&lt;/script&gt;'));
   assert.ok(log.includes('src="/ig-note/images/uploads/render-check.png"'));
   assert.ok(log.includes('RENDER_a'));
   assert.ok(log.includes('博多駅周辺をうろうろ。'));
   const sitemap = await readFile('dist/sitemap.xml','utf8');
-  assert.ok(sitemap.includes('/ig-note/log/'));
+  assert.doesNotMatch(sitemap, /\/ig-note\/(log|photo)\//);
   if (process.env.PLAYWRIGHT_MODULE) {
     const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
     const browser = await chromium.launch({headless:true, ...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {})});
@@ -62,7 +62,7 @@ try {
       }
     } finally { await browser.close(); }
   }
-  console.log('PASS: static HTML latest 3, date and same-day order, draft exclusion, escaped plain text, optional photo, sitemap');
+  console.log('PASS: static HTML HOME without LOG, date and same-day order, draft exclusion, escaped plain text, optional photo, sitemap');
 } finally {
   for (const path of created) await unlink(path);
   build();
