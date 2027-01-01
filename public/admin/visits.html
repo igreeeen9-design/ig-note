@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>自分のアクセスを除外する | DEKIRUKANA.</title>
+    <link rel="stylesheet" href="./admin.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">DEKIRUKANA.</header>
+      <h1>自分のアクセスを除外する</h1>
+      <p id="status" role="status">設定を確認しています。</p>
+      <noscript>設定には JavaScript が必要です。</noscript>
+      <button id="exclude" class="btn primary" hidden>このブラウザを除外する</button>
+      <button id="restore" class="btn" hidden>除外を解除する</button>
+      <p>設定はこのブラウザに保存されます。別の端末やブラウザを使うとき、サイトデータを削除したときは、もう一度このページで確認してください。</p>
+      <a href="../">トップページに戻る</a>
+    </main>
+    <script>
+      const key = 'dekirukana:exclude-visits';
+      const message = document.getElementById('status');
+      const exclude = document.getElementById('exclude');
+      const restore = document.getElementById('restore');
+
+      function update(action) {
+        exclude.hidden = restore.hidden = true;
+        try {
+          // GoatCounter標準の除外が有効なら、変更せずにそのまま使う。
+          if (localStorage.getItem('skipgc') === 't') {
+            message.textContent = '除外済みです。GoatCounterの設定が有効なので、操作は不要です。';
+            return;
+          }
+          if (action === 'exclude') localStorage.setItem(key, '1');
+          if (action === 'restore') localStorage.removeItem(key);
+          const excluded = localStorage.getItem(key) === '1';
+          message.textContent = excluded
+            ? '除外済みです。このブラウザからの閲覧は、次回のページ読み込みから集計されません。'
+            : 'このブラウザでは除外が設定されていません。';
+          exclude.hidden = excluded;
+          restore.hidden = !excluded;
+        } catch {
+          message.textContent = '設定を確認できません。サイトデータの保存を許可してから、再読み込みしてください。';
+        }
+      }
+
+      exclude.onclick = () => update('exclude');
+      restore.onclick = () => {
+        if (confirm('このブラウザからの閲覧を再び集計しますか？')) update('restore');
+      };
+      window.addEventListener('pageshow', () => update());
+      window.addEventListener('storage', () => update());
+    </script>
+  </body>
+</html>
