@@ -239,7 +239,7 @@ export function excerptFromBody(body) {
     .replace(/[#*_`>-]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  return plain.slice(0, 80);
+  return plain.length > 80 ? `${plain.slice(0, 79)}…` : plain;
 }
 
 // 記事1本分のMarkdownファイル本文を組み立てる。

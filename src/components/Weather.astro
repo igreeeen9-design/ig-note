@@ -139,7 +139,7 @@
       el('span', 'weather-place', '春日市'),
       el('span', 'weather-group', `${icon} ${deg(current.temperature_2m)}`),
       el('span', 'weather-group', `最高${deg(daily.temperature_2m_max[0])} / 最低${deg(daily.temperature_2m_min[0])}`),
-      el('span', 'weather-group', `降水${daily.precipitation_probability_max[0] ?? '-'}%`),
+      el('span', 'weather-group', `最大降水${daily.precipitation_probability_max[0] ?? '-'}%`),
     );
     text.firstElementChild!.nextElementSibling!.setAttribute('title', label);
   }
@@ -184,7 +184,7 @@
         [
           `${tIcon} ${tLabel}`,
           `最高${deg(daily.temperature_2m_max[1])} / 最低${deg(daily.temperature_2m_min[1])}`,
-          `降水${daily.precipitation_probability_max[1] ?? '-'}%`,
+          `最大降水${daily.precipitation_probability_max[1] ?? '-'}%`,
           `降水量 ${mm(daily.precipitation_sum[1])}`,
         ],
       ],

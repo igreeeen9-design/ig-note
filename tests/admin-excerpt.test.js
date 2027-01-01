@@ -16,7 +16,7 @@ const body = '# 新しい本文\n\n**更新した説明**と[リンク](https://
   + '<img src="/images/uploads/photo.jpg" data-original="/images/uploads/original.jpg" style="width:50%;">\n'
   + '<p>続きの文章。</p>\n```js\noldCode();\n```\n'
   + 'あ'.repeat(100);
-const expectedExcerpt = ('新しい本文 更新した説明とリンク。 続きの文章。 ' + 'あ'.repeat(100)).slice(0, 80);
+const expectedExcerpt = ('新しい本文 更新した説明とリンク。 続きの文章。 ' + 'あ'.repeat(100)).slice(0, 79) + '…';
 
 for (const [action, beforeDraft, draft] of [
   ['下書き保存', true, true],
